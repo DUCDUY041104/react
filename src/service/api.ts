@@ -6,6 +6,7 @@ type BasicQuery = {
 };
 
 const BASE_URL = "https://67237c71493fac3cf24b0d97.mockapi.io";
+const BOOKS_URL = "https://6911a4f87686c0e9c20e5f0e.mockapi.io";
 
 // ======================= USER API =======================
 
@@ -144,29 +145,49 @@ export async function fetchDeleteRental(id: string) {
     throw err;
   }
 }
-export const fetchGetBooks = async (query?: BasicQuery) => {
-  const res = await fetch(`https://your-api.com/books${query ? `?page=${query.page}&limit=${query.limit}` : ""}`);
-  return res.json();
-};
 
-export const fetchAddBook = async (data: any) => {
-  const res = await fetch(`https://your-api.com/books`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  return res.json();
-};
+// ======================= BOOKS API =======================
 
-export const fetchUpdateBook = async (id: string, data: any) => {
-  const res = await fetch(`https://your-api.com/books/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  return res.json();
-};
+export async function fetchGetBooks(query?: BasicQuery) {
+  try {
+    const url = query
+      ? `${BOOKS_URL}/books?page=${query.page}&limit=${query.limit}`
+      : `${BOOKS_URL}/books`;
 
-export const fetchDeleteBook = async (id: string) => {
-  await fetch(`https://your-api.com/books/${id}`, { method: "DELETE" });
-};
+    const res = await axios.get(url);
+    return res.data;
+  } catch (err) {
+    console.error("❌ Không thể lấy dữ liệu books:", err);
+    return [];
+  }
+}
+
+export async function fetchAddBook(data: any) {
+  try {
+    const res = await axios.post(`${BOOKS_URL}/books`, data);
+    return res.data;
+  } catch (err) {
+    console.error("❌ Không thể thêm book:", err);
+    throw err;
+  }
+}
+
+export async function fetchUpdateBook(id: string, data: any) {
+  try {
+    const res = await axios.put(`${BOOKS_URL}/books/${id}`, data);
+    return res.data;
+  } catch (err) {
+    console.error("❌ Không thể cập nhật book:", err);
+    throw err;
+  }
+}
+
+export async function fetchDeleteBook(id: string) {
+  try {
+    const res = await axios.delete(`${BOOKS_URL}/books/${id}`);
+    return res.data;
+  } catch (err) {
+    console.error("❌ Không thể xóa book:", err);
+    throw err;
+  }
+}

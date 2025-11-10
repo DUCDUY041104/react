@@ -17,7 +17,7 @@ export default function Sidebar() {
     { path: "/", label: "Dashboard", icon: <LayoutDashboard size={18} /> },
     { path: "/users", label: "Contacts", icon: <Users size={18} /> },
     { path: "/vehicles", label: "Vehicles", icon: <Car size={18} /> },
-    { path: "/book", label: "Book", icon: <BookOpen size={18} /> },
+    { path: "/books", label: "Book", icon: <BookOpen size={18} /> },
     { path: "/rentals", label: "Rentals", icon: <ClipboardList size={18} /> },
     { path: "/payments", label: "Payments", icon: <DollarSign size={18} /> },
     { path: "/statistics", label: "Statistics", icon: <BarChart3 size={18} /> },

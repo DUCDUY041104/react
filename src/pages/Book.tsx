@@ -8,12 +8,13 @@ import {
   fetchDeleteBook,
 } from "../service/api";
 
+// ✅ Dùng đúng field theo dữ liệu từ MockAPI
 type Book = {
   id?: string;
-  title?: string;
-  author?: string;
-  genre?: string;
-  publisher?: string;
+  tenSach?: string;
+  tacGia?: string;
+  theLoai?: string;
+  nhaXuatBan?: string;
 };
 
 export default function BookPage() {
@@ -21,19 +22,16 @@ export default function BookPage() {
   const [page, setPage] = useState(1);
   const [totalPages] = useState(18);
   const [search, setSearch] = useState("");
-  const [selectedIds, setSelectedIds] = useState<string[]>([]); // ✅ Quản lý checkbox
-
-  // Form thêm/sửa
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [editingBook, setEditingBook] = useState<Book | null>(null);
   const [formData, setFormData] = useState<Book>({
-    title: "",
-    author: "",
-    genre: "",
-    publisher: "",
+    tenSach: "",
+    tacGia: "",
+    theLoai: "",
+    nhaXuatBan: "",
   });
 
-  // Tải dữ liệu
   useEffect(() => {
     loadBooks();
   }, [page]);
@@ -41,23 +39,22 @@ export default function BookPage() {
   const loadBooks = async () => {
     const query = { limit: 5, page };
     const data = await fetchGetBooks(query);
+    console.log("📘 Dữ liệu nhận được:", data);
     setBooks(data || []);
-    setSelectedIds([]); // ✅ Reset checkbox khi reload
+    setSelectedIds([]);
   };
 
-  // Tìm kiếm
   const filtered = books.filter(
     (b) =>
-      b.title?.toLowerCase().includes(search.toLowerCase()) ||
-      b.author?.toLowerCase().includes(search.toLowerCase()) ||
-      b.genre?.toLowerCase().includes(search.toLowerCase()) ||
-      b.publisher?.toLowerCase().includes(search.toLowerCase())
+      b.tenSach?.toLowerCase().includes(search.toLowerCase()) ||
+      b.tacGia?.toLowerCase().includes(search.toLowerCase()) ||
+      b.theLoai?.toLowerCase().includes(search.toLowerCase()) ||
+      b.nhaXuatBan?.toLowerCase().includes(search.toLowerCase())
   );
 
-  // ====== CRUD HANDLERS ======
   const handleAdd = () => {
     setEditingBook(null);
-    setFormData({ title: "", author: "", genre: "", publisher: "" });
+    setFormData({ tenSach: "", tacGia: "", theLoai: "", nhaXuatBan: "" });
     setShowForm(true);
   };
 
@@ -67,7 +64,6 @@ export default function BookPage() {
     setShowForm(true);
   };
 
-  // ✅ Xóa nhiều bản ghi
   const handleDeleteMultiple = async () => {
     if (selectedIds.length === 0) {
       alert("Vui lòng chọn ít nhất một sách để xóa!");
@@ -85,7 +81,7 @@ export default function BookPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.title || !formData.author) {
+    if (!formData.tenSach || !formData.tacGia) {
       alert("Vui lòng nhập đầy đủ thông tin!");
       return;
     }
@@ -106,7 +102,6 @@ export default function BookPage() {
     setEditingBook(null);
   };
 
-  // ====== CHECKBOX HANDLERS ======
   const toggleSelectAll = () => {
     if (selectedIds.length === filtered.length) {
       setSelectedIds([]);
@@ -121,7 +116,6 @@ export default function BookPage() {
     );
   };
 
-  // ====== RENDER ======
   return (
     <div className="space-y-6 relative">
       {/* Header */}
@@ -129,7 +123,6 @@ export default function BookPage() {
         <h1 className="text-2xl font-semibold text-gray-800">Books</h1>
 
         <div className="flex items-center gap-3">
-          {/* ✅ Nút Delete Selected */}
           <button
             onClick={handleDeleteMultiple}
             className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
@@ -186,10 +179,7 @@ export default function BookPage() {
           <tbody>
             {filtered.length > 0 ? (
               filtered.map((b) => (
-                <tr
-                  key={b.id}
-                  className="border-t hover:bg-gray-50 transition-colors"
-                >
+                <tr key={b.id} className="border-t hover:bg-gray-50 transition-colors">
                   <td className="p-3">
                     <input
                       type="checkbox"
@@ -198,10 +188,10 @@ export default function BookPage() {
                     />
                   </td>
                   <td className="p-3">{b.id}</td>
-                  <td className="p-3 font-medium text-gray-800">{b.title}</td>
-                  <td className="p-3">{b.author}</td>
-                  <td className="p-3">{b.genre}</td>
-                  <td className="p-3">{b.publisher}</td>
+                  <td className="p-3 font-medium text-gray-800">{b.tenSach}</td>
+                  <td className="p-3">{b.tacGia}</td>
+                  <td className="p-3">{b.theLoai}</td>
+                  <td className="p-3">{b.nhaXuatBan}</td>
                   <td className="p-3 text-right">
                     <button
                       onClick={() => handleEdit(b)}
@@ -209,7 +199,6 @@ export default function BookPage() {
                     >
                       <Pencil size={16} />
                     </button>
-                    {/* ❌ Bỏ nút xóa riêng từng dòng */}
                   </td>
                 </tr>
               ))
@@ -224,13 +213,12 @@ export default function BookPage() {
         </table>
       </div>
 
-      {/* Pagination */}
       <Pagination page={page} totalPages={totalPages} onChange={setPage} />
 
       {/* Popup thêm/sửa */}
       {showForm && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center">
-          <div className="bg-white p-6 rounded-xl w-full max-w-md shadow-lg animate-fadeIn relative">
+          <div className="bg-white p-6 rounded-xl w-full max-w-md shadow-lg relative">
             <button
               onClick={closeForm}
               className="absolute right-4 top-4 text-gray-400 hover:text-gray-600"
@@ -243,16 +231,16 @@ export default function BookPage() {
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-3">
-              {["title", "author", "genre", "publisher"].map((field) => (
+              {["tenSach", "tacGia", "theLoai", "nhaXuatBan"].map((field) => (
                 <input
                   key={field}
                   type="text"
                   placeholder={
-                    field === "title"
+                    field === "tenSach"
                       ? "Tên sách"
-                      : field === "author"
+                      : field === "tacGia"
                       ? "Tác giả"
-                      : field === "genre"
+                      : field === "theLoai"
                       ? "Thể loại"
                       : "Nhà xuất bản"
                   }
