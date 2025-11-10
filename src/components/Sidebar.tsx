@@ -38,9 +38,9 @@ export default function Sidebar() {
         {/* Logo */}
         <div className="mb-8 flex items-center gap-3">
           <div className="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center text-white font-bold">
-            RD
+            Intern
           </div>
-          <div className="font-semibold text-lg">Dashboard</div>
+          <div className="font-semibold text-lg">Admin Panel</div>
         </div>
 
         {/* Navigation */}
