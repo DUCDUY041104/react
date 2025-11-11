@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+@keyframes hue-rotate {
+  0% { filter: hue-rotate(0deg) saturate(110%); }
+  50% { filter: hue-rotate(90deg) saturate(115%); }
+  100% { filter: hue-rotate(0deg) saturate(110%); }
+}
+
+.animate-hue-rotate {
+  animation: hue-rotate 16s ease-in-out infinite;
+}
+
+/* smoother text rendering and selection color */
+html, body, #root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.25);
+}
