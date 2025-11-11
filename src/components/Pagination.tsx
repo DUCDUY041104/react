@@ -28,7 +28,7 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
               className={`px-3 py-1.5 rounded-md border text-sm transition ${
                 p === page
                   ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-white text-gray-700 hover:bg-indigo-50 hover:border-indigo-300'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-indigo-50 hover:border-indigo-300'
               }`}
             >
               {p}
@@ -42,10 +42,10 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
         <button
           onClick={prev}
           disabled={page === 1}
-          className={`px-3 py-1.5 rounded-md border text-gray-600 transition ${
+          className={`px-3 py-1.5 rounded-md border text-slate-600 transition ${
             page === 1
               ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-              : 'bg-white hover:bg-indigo-50 hover:border-indigo-300'
+              : 'bg-white border-slate-200 hover:bg-indigo-50 hover:border-indigo-300'
           }`}
         >
           Prev
@@ -54,10 +54,10 @@ export default function Pagination({ page, totalPages, onChange }: Props) {
         <button
           onClick={next}
           disabled={page === totalPages}
-          className={`px-3 py-1.5 rounded-md border text-gray-600 transition ${
+          className={`px-3 py-1.5 rounded-md border text-slate-600 transition ${
             page === totalPages
               ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-              : 'bg-white hover:bg-indigo-50 hover:border-indigo-300'
+              : 'bg-white border-slate-200 hover:bg-indigo-50 hover:border-indigo-300'
           }`}
         >
           Next

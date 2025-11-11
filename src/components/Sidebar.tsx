@@ -18,24 +18,16 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="
-        fixed top-0 left-0
-        h-screen w-64
-        bg-linear-to-b from-[#071031] to-[#0b1b35]
-        text-white p-6 flex flex-col justify-between
-      "
+      className="hidden md:fixed md:top-0 md:left-0 md:h-screen md:w-64 md:flex bg-slate-900 text-white p-6 flex-col"
     >
-      {/* Nội dung chính */}
       <div>
-        {/* Logo */}
         <div className="mb-8 flex items-center gap-3">
-          <div className="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center text-white font-bold">
-         Duy
+          <div className="w-9 h-9 bg-indigo-600 rounded-md flex items-center justify-center text-white text-sm font-bold">
+            DY
           </div>
-          <div className="font-semibold text-lg">Admin Panel</div>
+          <div className="font-semibold text-base text-slate-100">Admin Panel</div>
         </div>
 
-        {/* Navigation */}
         <nav className="space-y-1">
           {navItems.map(({ path, label, icon }) => {
             const isActive = location.pathname === path;
@@ -43,26 +35,23 @@ export default function Sidebar() {
               <Link
                 key={path}
                 to={path}
-                className={`flex items-center gap-3 px-3 py-2 rounded-lg transition ${
+                className={`group relative flex items-center gap-3 px-3 py-2 rounded-md transition ${
                   isActive
                     ? "bg-white/10 text-white font-medium"
-                    : "text-gray-300 hover:bg-white/5 hover:text-white"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white"
                 }`}
               >
+                <span
+                  className={`absolute left-0 top-1/2 -translate-y-1/2 h-5 w-0.5 rounded-full transition ${
+                    isActive ? "bg-indigo-400 opacity-100" : "opacity-0 group-hover:opacity-60 bg-slate-400"
+                  }`}
+                />
                 {icon}
                 <span>{label}</span>
               </Link>
             );
           })}
         </nav>
-      </div>
-
-      {/* Hộp nâng cấp cố định */}
-      <div className="bg-white/5 backdrop-blur-md rounded-lg p-4 shadow-lg">
-        <div className="text-xs text-gray-300 mb-2">Upgrade your plan •</div>
-        <button className="px-3 py-2 bg-white text-indigo-700 rounded-md font-medium w-full hover:bg-indigo-50 transition">
-          Go Premium
-        </button>
       </div>
     </aside>
   );

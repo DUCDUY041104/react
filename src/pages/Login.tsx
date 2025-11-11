@@ -27,9 +27,9 @@ export default function Login({ onLoginSuccess }: LoginProps) {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white rounded-2xl shadow-lg flex overflow-hidden max-w-4xl w-full">
+      <div className="bg-white rounded-2xl shadow-lg flex flex-col md:flex-row overflow-hidden max-w-4xl w-full">
         {/* Form bên trái */}
-        <div className="w-1/2 p-10">
+        <div className="w-full md:w-1/2 p-6 md:p-10">
           <h1 className="text-purple-600 font-semibold mb-2">Finnger</h1>
           <h2 className="text-3xl font-bold mb-2">Holla, Welcome Back</h2>
           <p className="text-gray-500 mb-6">
@@ -95,7 +95,7 @@ export default function Login({ onLoginSuccess }: LoginProps) {
         </div>
 
         {/* Ảnh minh họa bên phải */}
-        <div className="w-1/2 bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center overflow-hidden">
+        <div className="hidden md:flex md:w-1/2 bg-gradient-to-br from-purple-500 to-indigo-500 items-center justify-center overflow-hidden">
           <img
             src="/login-illustration.png/Screenshot 2025-10-20 110127.png"
             alt="Login Illustration"
