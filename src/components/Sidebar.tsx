@@ -3,10 +3,6 @@ import {
   LayoutDashboard,
   Users,
   Car,
-  DollarSign,
-  BarChart3,
-  Calendar,
-  ClipboardList,
   BookOpen,
 } from "lucide-react";
 
@@ -18,10 +14,6 @@ export default function Sidebar() {
     { path: "/users", label: "Contacts", icon: <Users size={18} /> },
     { path: "/vehicles", label: "Vehicles", icon: <Car size={18} /> },
     { path: "/books", label: "Book", icon: <BookOpen size={18} /> },
-    { path: "/rentals", label: "Rentals", icon: <ClipboardList size={18} /> },
-    { path: "/payments", label: "Payments", icon: <DollarSign size={18} /> },
-    { path: "/statistics", label: "Statistics", icon: <BarChart3 size={18} /> },
-    { path: "/planner", label: "Planner", icon: <Calendar size={18} /> },
   ];
 
   return (
@@ -38,7 +30,7 @@ export default function Sidebar() {
         {/* Logo */}
         <div className="mb-8 flex items-center gap-3">
           <div className="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center text-white font-bold">
-            Intern
+         Duy
           </div>
           <div className="font-semibold text-lg">Admin Panel</div>
         </div>

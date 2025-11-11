@@ -126,7 +126,6 @@ export default function Users() {
     )
   }
 
-
   // ===== Render =====
   return (
     <div className="space-y-6">
@@ -183,7 +182,7 @@ export default function Users() {
                   }
                 />
               </th>
-              <th className="p-3">ID</th>
+              <th className="p-3">STT</th>
               <th className="p-3">Tên</th>
               <th className="p-3">Username</th>
               <th className="p-3">Ngày tạo</th>
@@ -191,9 +190,11 @@ export default function Users() {
               <th className="p-3 text-right">Actions</th>
             </tr>
           </thead>
+
+          {/* ✅ Hiển thị STT tự động */}
           <tbody>
             {filtered.length > 0 ? (
-              filtered.map((u) => (
+              filtered.map((u, index) => (
                 <tr key={u.id} className="border-t hover:bg-gray-50 transition">
                   <td className="p-3">
                     <input
@@ -202,7 +203,12 @@ export default function Users() {
                       onChange={() => toggleSelect(u.id!)}
                     />
                   </td>
-                  <td className="p-3">{u.id}</td>
+
+                  {/* ✅ Số thứ tự tự tăng, liên tục giữa các trang */}
+                  <td className="p-3 font-medium text-gray-700">
+                    {(page - 1) * 5 + index + 1}
+                  </td>
+
                   <td className="p-3 flex items-center gap-2">
                     <img
                       src={u.avatar}
@@ -211,6 +217,7 @@ export default function Users() {
                     />
                     <span className="font-medium text-gray-800">{u.name}</span>
                   </td>
+
                   <td className="p-3">{u.username}</td>
                   <td className="p-3">
                     {u.createdAt

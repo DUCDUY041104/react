@@ -1,130 +1,131 @@
-import { useEffect, useState, useCallback } from "react"
-import { Plus, Search, Pencil, Trash2 } from "lucide-react"
-import Pagination from "../components/Pagination"
+import { useEffect, useState, useCallback } from "react";
+import { Plus, Search, Pencil, Trash2 } from "lucide-react";
+import Pagination from "../components/Pagination";
 import {
   fetchGetVehicle,
   fetchAddVehicle,
   fetchUpdateVehicle,
   fetchDeleteVehicle,
-} from "../service/api"
+} from "../service/api";
 
 type Vehicle = {
-  id?: string
-  bienso?: string
-  hangxe?: string
-  mausac?: string
-  tenchuxe?: string
-}
+  id?: string;
+  bienso?: string;
+  hangxe?: string;
+  mausac?: string;
+  tenchuxe?: string;
+};
 
 export default function Vehicles() {
-  const [vehicles, setVehicles] = useState<Vehicle[]>([])
-  const [page, setPage] = useState(1)
-  const [totalPages] = useState(18)
-  const [search, setSearch] = useState("")
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [page, setPage] = useState(1);
+  const [totalPages] = useState(18);
+  const [search, setSearch] = useState("");
 
-  const [showForm, setShowForm] = useState(false)
-  const [editingVehicle, setEditingVehicle] = useState<Vehicle | null>(null)
+  const [showForm, setShowForm] = useState(false);
+  const [editingVehicle, setEditingVehicle] = useState<Vehicle | null>(null);
   const [formData, setFormData] = useState<Vehicle>({
     bienso: "",
     hangxe: "",
     mausac: "",
     tenchuxe: "",
-  })
+  });
 
-  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+  const ITEMS_PER_PAGE = 5; // ✅ số lượng xe mỗi trang
 
   const loadVehicles = useCallback(async () => {
     try {
       if (search.trim() !== "") {
-        const all = await fetchGetVehicle()
-        setVehicles(all || [])
+        const all = await fetchGetVehicle();
+        setVehicles(all || []);
       } else {
-        const query = { limit: 5, page }
-        const data = await fetchGetVehicle(query)
-        setVehicles(data || [])
+        const query = { limit: ITEMS_PER_PAGE, page };
+        const data = await fetchGetVehicle(query);
+        setVehicles(data || []);
       }
-      setSelectedIds([])
+      setSelectedIds([]);
     } catch (err) {
-      console.error("❌ Lỗi khi tải dữ liệu xe:", err)
+      console.error("❌ Lỗi khi tải dữ liệu xe:", err);
     }
-  }, [search, page])
+  }, [search, page]);
 
   useEffect(() => {
-    loadVehicles()
-  }, [loadVehicles])
+    loadVehicles();
+  }, [loadVehicles]);
 
   const filtered = [...vehicles]
     .map((v) => {
-      const s = search.toLowerCase()
+      const s = search.toLowerCase();
       const matched =
         v.bienso?.toLowerCase().includes(s) ||
         v.hangxe?.toLowerCase().includes(s) ||
         v.mausac?.toLowerCase().includes(s) ||
-        v.tenchuxe?.toLowerCase().includes(s)
-      return { ...v, priority: matched ? 1 : 0 }
+        v.tenchuxe?.toLowerCase().includes(s);
+      return { ...v, priority: matched ? 1 : 0 };
     })
     .filter((v) => (search ? v.priority === 1 : true))
-    .sort((a, b) => b.priority - a.priority)
+    .sort((a, b) => b.priority - a.priority);
 
   // ===== CRUD =====
   const handleAdd = () => {
-    setEditingVehicle(null)
-    setFormData({ bienso: "", hangxe: "", mausac: "", tenchuxe: "" })
-    setShowForm(true)
-  }
+    setEditingVehicle(null);
+    setFormData({ bienso: "", hangxe: "", mausac: "", tenchuxe: "" });
+    setShowForm(true);
+  };
 
   const handleEdit = (v: Vehicle) => {
-    setEditingVehicle(v)
-    setFormData(v)
-    setShowForm(true)
-  }
+    setEditingVehicle(v);
+    setFormData(v);
+    setShowForm(true);
+  };
 
   const handleDeleteMultiple = async () => {
     if (selectedIds.length === 0) {
-      alert("Vui lòng chọn ít nhất một xe để xóa!")
-      return
+      alert("Vui lòng chọn ít nhất một xe để xóa!");
+      return;
     }
     if (window.confirm(`Bạn có chắc muốn xóa ${selectedIds.length} xe không?`)) {
       for (const id of selectedIds) {
-        await fetchDeleteVehicle(id)
+        await fetchDeleteVehicle(id);
       }
-      loadVehicles()
+      loadVehicles();
     }
-  }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
     if (!formData.bienso || !formData.hangxe) {
-      alert("Vui lòng nhập đầy đủ thông tin!")
-      return
+      alert("Vui lòng nhập đầy đủ thông tin!");
+      return;
     }
 
     if (editingVehicle?.id) {
-      await fetchUpdateVehicle(editingVehicle.id, formData)
+      await fetchUpdateVehicle(editingVehicle.id, formData);
     } else {
-      await fetchAddVehicle(formData)
+      await fetchAddVehicle(formData);
     }
 
-    setShowForm(false)
-    setEditingVehicle(null)
-    loadVehicles()
-  }
+    setShowForm(false);
+    setEditingVehicle(null);
+    loadVehicles();
+  };
 
   // ===== Checkbox =====
   const toggleSelectAll = (checked: boolean) => {
     if (checked) {
-      setSelectedIds(filtered.map((v) => v.id!).filter(Boolean))
+      setSelectedIds(filtered.map((v) => v.id!).filter(Boolean));
     } else {
-      setSelectedIds([])
+      setSelectedIds([]);
     }
-  }
+  };
 
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    )
-  }
-
+    );
+  };
 
   // ===== Render =====
   return (
@@ -181,7 +182,7 @@ export default function Vehicles() {
                   }
                 />
               </th>
-              <th className="p-3">ID</th>
+              <th className="p-3">STT</th>
               <th className="p-3">Biển số</th>
               <th className="p-3">Hãng xe</th>
               <th className="p-3">Màu sắc</th>
@@ -191,7 +192,7 @@ export default function Vehicles() {
           </thead>
           <tbody>
             {filtered.length > 0 ? (
-              filtered.map((v) => (
+              filtered.map((v, index) => (
                 <tr
                   key={v.id}
                   className="border-t hover:bg-gray-50 transition-colors"
@@ -203,7 +204,10 @@ export default function Vehicles() {
                       onChange={() => toggleSelect(v.id!)}
                     />
                   </td>
-                  <td className="p-3">{v.id}</td>
+
+                  {/* ✅ Đổi ID -> STT (liên tục giữa các trang) */}
+                  <td className="p-3">{(page - 1) * ITEMS_PER_PAGE + index + 1}</td>
+
                   <td className="p-3 font-medium text-gray-800">{v.bienso}</td>
                   <td className="p-3">{v.hangxe}</td>
                   <td className="p-3">{v.mausac}</td>
@@ -231,7 +235,7 @@ export default function Vehicles() {
         </table>
       </div>
 
-      {/* Chỉ hiển thị phân trang khi không tìm kiếm */}
+      {/* Phân trang (ẩn khi tìm kiếm) */}
       {!search && (
         <Pagination page={page} totalPages={totalPages} onChange={setPage} />
       )}
@@ -290,5 +294,5 @@ export default function Vehicles() {
         </div>
       )}
     </div>
-  )
+  );
 }

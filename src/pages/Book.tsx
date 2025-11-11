@@ -8,7 +8,6 @@ import {
   fetchDeleteBook,
 } from "../service/api";
 
-// ✅ Dùng đúng field theo dữ liệu từ MockAPI
 type Book = {
   id?: string;
   tenSach?: string;
@@ -32,12 +31,14 @@ export default function BookPage() {
     nhaXuatBan: "",
   });
 
+  const ITEMS_PER_PAGE = 5; // ✅ số lượng sách mỗi trang
+
   useEffect(() => {
     loadBooks();
   }, [page]);
 
   const loadBooks = async () => {
-    const query = { limit: 5, page };
+    const query = { limit: ITEMS_PER_PAGE, page };
     const data = await fetchGetBooks(query);
     console.log("📘 Dữ liệu nhận được:", data);
     setBooks(data || []);
@@ -178,7 +179,7 @@ export default function BookPage() {
           </thead>
           <tbody>
             {filtered.length > 0 ? (
-              filtered.map((b) => (
+              filtered.map((b, index) => (
                 <tr key={b.id} className="border-t hover:bg-gray-50 transition-colors">
                   <td className="p-3">
                     <input
@@ -187,7 +188,10 @@ export default function BookPage() {
                       onChange={() => toggleSelect(b.id!)}
                     />
                   </td>
-                  <td className="p-3">{b.id}</td>
+
+                  {/* ✅ Hiển thị số thứ tự liên tục giữa các trang */}
+                  <td className="p-3">{(page - 1) * ITEMS_PER_PAGE + index + 1}</td>
+
                   <td className="p-3 font-medium text-gray-800">{b.tenSach}</td>
                   <td className="p-3">{b.tacGia}</td>
                   <td className="p-3">{b.theLoai}</td>

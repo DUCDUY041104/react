@@ -28,11 +28,11 @@ export default function Header({ onLogout }: HeaderProps) {
 
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white text-sm font-semibold">
-            Cato
+            D
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-medium text-gray-800">Thế Phong</span>
-            <span className="text-xs text-gray-500">Vua</span>
+            <span className="text-sm font-medium text-gray-800">Đức Duy</span>
+            <span className="text-xs text-gray-500">Admin</span>
           </div>
         </div>
         {/* Đăng xuất */}
